@@ -1,0 +1,28 @@
+{
+  "project": "Twiggy Genie",
+  "version": "0.2",
+  "status": "Design reviewed against dataset v1. Runtime verification pending.",
+  "documents": [
+    "../../ARCHITECTURE.md",
+    "API_SPEC.md",
+    "ARCHITECTURE_DECISIONS.md",
+    "DATABASE.md",
+    "DATASET.md",
+    "DEPLOYMENT.md",
+    "DRD.md",
+    "EVALUATION.md",
+    "GUARDRAILS.md",
+    "HLD.md",
+    "IMPLEMENTATION_PLAN.md",
+    "LLD.md",
+    "MCP_SPEC.md",
+    "PRD.md",
+    "README.md",
+    "SECURITY.md",
+    "SYSTEM_ARCHITECTURE.svg",
+    "TESTING.md",
+    "TRD.md",
+    "WALKTHROUGH.md",
+    "tools.json"
+  ]
+}

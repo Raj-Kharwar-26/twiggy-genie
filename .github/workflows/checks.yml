@@ -1,0 +1,57 @@
+name: Twiggy Genie checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/check_contracts.mjs
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run typecheck
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: twiggy
+          POSTGRES_PASSWORD: twiggy_local_only
+          POSTGRES_DB: twiggy_genie
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U twiggy -d twiggy_genie"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: postgresql+psycopg://twiggy:twiggy_local_only@127.0.0.1:5433/twiggy_genie
+      LLM_PROVIDER: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install -r requirements.txt -r requirements-dev.txt
+      - run: python -m alembic upgrade head
+      - run: python -m app.import_catalogue
+      - run: python -m pytest -q tests

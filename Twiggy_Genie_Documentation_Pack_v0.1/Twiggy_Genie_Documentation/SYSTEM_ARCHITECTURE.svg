@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<defs><style>
+.t{font: bold 22px Arial;fill:#172033}.s{font:16px Arial;fill:#334155}
+.b{fill:#f8fafc;stroke:#64748b;stroke-width:2;rx:16}
+.a{stroke:#475569;stroke-width:3;fill:none;marker-end:url(#m)}
+</style><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<rect width="1200" height="720" fill="#ffffff"/>
+<text x="600" y="42" text-anchor="middle" class="t" font-size="28">Twiggy Genie — System Architecture</text>
+<rect class="b" x="80" y="90" width="450" height="100"/><text class="t" x="305" y="130" text-anchor="middle">External MCP Clients</text><text class="s" x="305" y="160" text-anchor="middle">Claude · ChatGPT · Cursor · MCP Inspector</text>
+<rect class="b" x="670" y="90" width="450" height="100"/><text class="t" x="895" y="130" text-anchor="middle">Genie Web App</text><text class="s" x="895" y="160" text-anchor="middle">Next.js · streaming chat · live cart · tool trace</text>
+<rect class="b" x="670" y="260" width="450" height="100"/><text class="t" x="895" y="300" text-anchor="middle">Genie Agent Runtime</text><text class="s" x="895" y="330" text-anchor="middle">Intent · clarification · orchestration · confirmation gate</text>
+<rect class="b" x="375" y="430" width="450" height="100"/><text class="t" x="600" y="470" text-anchor="middle">MCP Streamable HTTP</text><text class="s" x="600" y="500" text-anchor="middle">Bearer auth · 8 typed tools · per-user context</text>
+<rect class="b" x="375" y="590" width="450" height="90"/><text class="t" x="600" y="625" text-anchor="middle">Commerce Services + Policy Engine</text><text class="s" x="600" y="652" text-anchor="middle">Catalogue · cart · quote · order · safety checks</text>
+<path class="a" d="M305 190 V390 H490 V430"/><path class="a" d="M895 190 V260"/><path class="a" d="M895 360 V395 H710 V430"/><path class="a" d="M600 530 V590"/>
+<rect class="b" x="900" y="590" width="220" height="90"/><text class="t" x="1010" y="625" text-anchor="middle">PostgreSQL</text><text class="s" x="1010" y="652" text-anchor="middle">Users · menu · carts · orders</text><path class="a" d="M825 635 H900"/>
+<rect class="b" x="35" y="590" width="290" height="90"/>
+<text class="t" x="180" y="625" text-anchor="middle">Worker and importer</text>
+<text class="s" x="180" y="652" text-anchor="middle">Shared commerce modules</text>
+<path class="a" d="M325 635 H375"/>
+</svg>

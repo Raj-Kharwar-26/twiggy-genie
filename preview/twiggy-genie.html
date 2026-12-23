@@ -1,0 +1,188 @@
+<div id="tg" aria-label="Twiggy Genie ordering preview"></div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap');
+#tg{color-scheme:light dark;--ink:light-dark(#16372d,#edf6ed);--mut:light-dark(#60736a,#b6cabe);--paper:light-dark(#fffefb,#18251f);--wash:light-dark(#f4f6ef,#21332b);--line:light-dark(#dde5dc,#385145);--green:#096348;--accent:light-dark(#086248,#86dbac);--lime:light-dark(#def3b9,#31583d);font:15px/1.42 Figtree,Arial,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:19px;overflow:hidden;container-type:inline-size}
+#tg *{box-sizing:border-box}
+#tg :is(h1,h2,h3,p){margin:0;color:inherit;font-family:inherit}
+#tg h1{font-size:clamp(25px,4cqw,36px);letter-spacing:-1.2px;line-height:1.1}
+#tg h2{font-size:22px;letter-spacing:-.6px}
+#tg h3{font-size:17px;line-height:1.2;letter-spacing:-.35px}
+#tg :is(button,input,select){font:inherit;color:inherit;background:transparent;border:0;margin:0;padding:0;min-width:0}
+#tg button{display:inline-flex;justify-content:center;align-items:center;gap:6px;cursor:pointer;font-weight:650;min-height:34px}
+#tg button:hover{filter:brightness(.89);text-decoration:underline;text-underline-offset:4px}
+#tg :is(header,nav,.row,.line,.bar,.ask,.opts){display:flex;align-items:center;gap:12px}
+#tg :is(header,.line,.bar){justify-content:space-between}
+#tg header{padding:15px 3%;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#tg .logo{font-size:24px;letter-spacing:-1.3px;font-weight:900;color:var(--accent)}
+#tg .logo svg{width:38px;height:38px}
+#tg nav{gap:20px}
+#tg .active{color:var(--accent);box-shadow:0 2px var(--accent)}
+#tg .avatar{border-radius:50%;background:#ffe2ce;color:#853e28;width:37px;height:37px}
+#tg .layout{display:grid;grid-template-columns:minmax(0,1fr) 31%;min-height:552px}
+#tg main,#tg aside,#tg .sheet{display:flex;flex-direction:column;gap:19px;min-width:0;padding:30px 4.6%}
+#tg aside{background:var(--wash);border-left:1px solid var(--line);padding:28px 8%;gap:17px}
+#tg .sheet{max-width:580px;margin:auto;width:100%;padding:40px 5%;min-height:515px}
+#tg small,#tg summary,#tg .dim{font-size:13px;color:var(--mut);line-height:1.45}
+#tg summary{cursor:pointer}
+#tg .bubble{background:var(--wash);padding:12px 17px;align-self:flex-end;border-radius:18px 18px 4px 18px;max-width:92%;overflow-wrap:anywhere}
+#tg .bot{align-items:flex-start}
+#tg .mark{background:var(--green);color:#e6ffa8;border-radius:13px;flex:none;width:40px;height:40px;padding:3px}
+#tg .bot p{font-size:18px;font-weight:650;letter-spacing:-.35px;margin:2px 0 5px}
+#tg .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#tg article{border:1px solid var(--line);border-radius:19px;overflow:hidden;min-width:0}
+#tg .art{display:block;width:100%;aspect-ratio:1.8;overflow:hidden}
+#tg .info{padding:13px;display:grid;gap:7px}
+#tg .info button.name{justify-content:flex-start;text-align:left;font-size:17px;font-weight:800;min-height:24px;letter-spacing:-.35px}
+#tg .line{gap:8px;flex-wrap:wrap}
+#tg .tag{font-size:12px;font-weight:700;color:var(--accent)}
+#tg .opts{gap:7px;flex-wrap:wrap}
+#tg .chip,#tg .step,#tg .add{border:1px solid var(--line);border-radius:24px;padding:6px 12px;font-size:13px;background:var(--paper)}
+#tg .add{color:var(--accent);background:var(--lime);border:0;padding:7px 16px;font-size:14px}
+#tg .ask{margin-top:auto;border:1px solid var(--line);border-radius:25px;padding:7px 8px 7px 17px;box-shadow:0 4px 16px #102e2010;background:var(--paper)}
+#tg .ask input{flex:1;width:0}
+#tg .send,#tg .cta{background:var(--green);color:white;border-radius:14px;min-height:46px;padding:10px 16px;font-size:15px}
+#tg .send{border-radius:50%;width:38px;height:38px;min-height:38px;padding:0;font-size:23px}
+#tg .cta{width:100%}
+#tg .step{display:inline-flex;align-items:center;gap:9px;padding:0 4px}
+#tg .step button{width:27px;font-size:17px}
+#tg .rule{border-top:1px dashed var(--mut);padding-top:15px}
+#tg .mini{width:58px;height:58px;flex:none;border-radius:13px}
+#tg .push{margin-top:auto}
+#tg .bar{border-top:1px solid var(--line);padding:8px 3%;color:var(--mut);font-size:12px;flex-wrap:wrap}
+#tg .bar select{max-width:175px;font-weight:700;cursor:pointer}
+#tg option{background:var(--paper);color:var(--ink)}
+#tg .field{display:grid;gap:6px;font-size:14px;font-weight:600}
+#tg .field :is(input,select){padding:12px;border:1px solid var(--line);border-radius:12px;width:100%;font-size:16px;font-weight:400}
+#tg .warn{background:light-dark(#fff0da,#583818);padding:14px;border-radius:12px}
+#tg .big{width:100%;border-radius:18px;aspect-ratio:2.3}
+#tg .chosen{background:var(--lime)}
+#tg .mobile{display:none}
+#tg .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+#tg .link{color:var(--accent);font-size:13px}
+@container(max-width:800px){#tg .layout{grid-template-columns:minmax(0,1fr) 34%}#tg aside{padding:20px 6%}#tg main{padding:22px 4%}#tg nav{gap:12px}#tg .grid{gap:10px}#tg .info{padding:10px}#tg .place{display:none}}
+@container(max-width:680px){#tg .layout{display:block;min-height:0}#tg aside{display:none}#tg .mobile{display:flex}#tg header{gap:6px;padding:10px 4%}#tg nav{order:3;width:100%;justify-content:space-between;font-size:14px}#tg .sheet{padding:26px 5%;min-height:400px}#tg .logo{font-size:22px}#tg .ask input{font-size:16px}#tg .step button{height:40px;width:32px}#tg .bar{gap:3px}#tg .bot p{font-size:16px}}
+@container(max-width:445px){#tg .grid{grid-template-columns:1fr}#tg article{display:grid;grid-template-columns:32% 1fr}#tg .art{height:100%;aspect-ratio:auto}#tg .info{gap:5px}#tg .info .name{font-size:16px}#tg .info .line{gap:3px}#tg .bar select{max-width:140px}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('tg')
+const logo='<svg viewBox="0 0 44 44" aria-hidden="true"><path fill="currentColor" d="M2 20Q4 36 17 37L16 40H30L29 37Q40 34 42 20ZM10 17Q5 12 13 5Q9 12 16 17ZM21 17Q15 11 24 2Q19 12 27 17ZM34 2Q34 10 26 10Q34 10 34 18Q34 10 42 10Q34 10 34 2"/><path d="M14 26q7 10 16 0" stroke="var(--paper)" stroke-width="2.7" fill="none" stroke-linecap="round"/></svg>'
+const meals=[['Paneer tikka bowl',269,24,4,'Dairy','Tandoor Club'],['Veg dum biryani',239,28,3,'','Rice & Spice'],['Masala dosa',159,19,2,'','Dosa Junction'],['Kadai paneer',289,26,5,'Dairy','Tandoor Club'],['Lemon rice',179,21,1,'Peanut','Rice & Spice'],['Idli sambar',139,16,1,'','Dosa Junction']]
+function art(i,cls='art'){
+let seed=65+i,rand=()=>((seed=seed*16807%2147483647)/2147483647),a='',rice=i==1||i==4
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+for(let k=0;k<175;k++){
+let t=rand()*6.28,r=Math.sqrt(rand())*70,x=144+r*Math.cos(t),y=84+r*Math.sin(t)
+a+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(rice?6:3)+'" ry="1.6" fill="'+['#ffe9a2','#f8aa32','#fff6db','#bd5125'][k%4]+'" transform="rotate('+rand()*180+' '+x+' '+y+')"/>'
+}
+if(i==0||i==3)for(let [x,y] of [[115,48],[151,42],[178,66],[134,76],[100,89],[160,100],[187,111],[119,120],[148,137]])a+='<g transform="translate('+x+' '+y+')rotate('+rand()*75+')"><rect x="-16" y="-11" width="32" height="29" rx="5" fill="#983820"/><rect x="-16" y="-15" width="32" height="27" rx="5" fill="#ffba51"/><path fill="#e96923" d="M-15-13h26l-7 5-10-1-3 7-6 3M15 10h-19l8-6 8-9Z"/><path stroke="#893d1f" stroke-width="3" d="M-10-8h8m6 14h5"/></g>'
+if(i==2)a+='<g transform="rotate(-27 144 83)"><rect x="39" y="54" width="204" height="60" fill="#f0a02e"/><path d="M39 65H243V99H39" fill="#ffca57"/><ellipse cx="39" cy="84" rx="13" ry="30" fill="#9e481d" stroke="#ffe396" stroke-width="5"/><path d="M64 86H231" stroke="#da7f20" stroke-width="11"/></g>'
+if(i==5)for(let [x,y] of [[110,66],[176,66],[144,117]])a+=circle(x,y+5,32,'#d6b579')+circle(x,y,32,'#fff7df')
+for(let k=0;k<23;k++){let x=rand()*107+88,y=rand()*88+35;a+='<path transform="translate('+x+' '+y+') rotate('+rand()*360+')" fill="'+['#27643d','#74a33a','#a72e18'][k%3]+'" d="M0 0Q5-9 14-4Q9 3 0 0"/>'}
+return '<svg class="'+cls+'" viewBox="0 0 300 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="168" fill="'+['#f1b39b','#d4dfa8','#ffcf82','#f0c59d','#abd4be','#eab8a5'][i]+'"/><path fill="#45805a" d="M-12 179Q-7 72 99 34Q91 156-12 179"/><path stroke="#a5c36d" stroke-width="3" d="M0 168L94 41M30 125L34 85M50 99L80 94"/>'+circle(149,92,88,'#45241030')+circle(144,84,87,'#fff4d8')+circle(144,84,80,'#26554a')+circle(144,84,76,rice?'#e58d29':'#bb491b')+a+circle(246,127,32,'#43270d38')+circle(243,122,31,'#fff9e8')+circle(243,122,25,i%2?'#efe6c6':'#73a33d')+'<path stroke="#285732" stroke-width="3" d="M232 114l8 2m4 8 9-7m-15 12 7 4"/><g fill="none" stroke="#fff0df" stroke-width="4"><circle cx="48" cy="32" r="19"/><circle cx="34" cy="41" r="14"/></g><path fill="#2b6546" d="M247 50q-11-25 35-43-5 39-35 43M247 50q26-9 42 19-35 6-42-19"/></svg>'
+}
+const pages=['Genie','Discover','Restaurant','Dish details','Cart','Review order','Extra confirmation','Track order','Cancel order','Cancelled','Delivered','Orders','Profile','Address','Food preferences','Sign in','Create account','Group order','Voice order','Clarification','No matches','Empty cart','Allergy alert','Budget approval']
+let page=0,id=0,cart={0:1},address='Indiranagar',city='Bengaluru',budget=500,diet='Vegetarian',avoid=['Peanut'],name='Raj',step=0,order=null,query='Something spicy and veg under ₹300',answer='Two picks under ₹300, both within 30 minutes.',results=[0,1],filter='',note='',approved=0,back=0,group=false
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(label,act,cl='',aria='')=>'<button type="button" data-a="'+act+'" class="'+cl+'" '+(aria?'aria-label="'+aria+'"':'')+'>'+label+'</button>'
+const safe=i=>!avoid.includes(meals[i][4])&&(diet!='Jain'||i==5)
+const total=(c=cart)=>Object.keys(c).reduce((v,i)=>v+c[i]*meals[i][1],0)
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0)
+const qty=i=>'<span class="step">'+btn('−','minus'+i,'','Decrease '+meals[i][0])+cart[i]+btn('+','plus'+i,'','Increase '+meals[i][0])+'</span>'
+const row=(a,b)=>'<div class="line"><span>'+a+'</span>'+b+'</div>'
+const field=(label,val,type='text')=>'<label class="field">'+label+'<input required type="'+type+'" value="'+esc(val)+'" autocomplete="off"></label>'
+const select=(label,items,val)=>'<label class="field">'+label+'<select>'+items.map(x=>'<option '+(x==val?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'
+const cta=(l,a)=>btn(l,a,'cta')
+function card(i){let [n,p,t,s,a,r]=meals[i];return '<article><button class="art" data-a="dish'+i+'" aria-label="View '+n+'">'+art(i)+'</button><div class="info"><small>'+r+' · '+t+' min</small>'+btn(n,'dish'+i,'name')+'<span class="tag">◉ Veg　 '+(s>2?'Spicy':'Mild')+(a?' · '+a:'')+'</span>'+row('<b>₹'+p+'</b>',!safe(i)?btn('Check diet','dish'+i,'link'):cart[i]?qty(i):btn('Add +','add'+i,'add'))+'</div></article>'}
+const cards=ids=>'<div class="grid">'+ids.map(card).join('')+'</div>'
+const lines=(c,edit)=>Object.keys(c).map(i=>'<div class="row">'+art(i,'mini')+'<div class="grow"><b>'+meals[i][0]+'</b><br><small>'+meals[i][5]+'</small></div></div>'+row(edit?qty(i):c[i]+' × ₹'+meals[i][1],'<b>₹'+c[i]*meals[i][1]+'</b>')).join('')
+function bill(edit){return !count()?'<h2>Your cart is empty</h2><p>Choose a dish to get started.</p>'+cta('Find food',1):lines(cart,edit)+'<div class="rule">'+row('Delivery','Free')+'</div>'+row('<h3>Total</h3>','<h2>₹'+total()+'</h2>')+'<small>'+Math.max(...Object.keys(cart).map(i=>meals[i][2]))+' min to '+esc(address)+' · '+esc(city)+'</small>'+(edit?'<div class="push">'+cta('Review order','review')+'</div>'+btn(group?'Group cart · You':'Start a group order',17,'link'):'')}
+function bot(msg){return '<div class="row bot"><div class="mark">'+logo+'</div><div><p>'+esc(msg)+'</p><details><summary>How Genie chose these</summary><small>Search restaurants · '+esc(city)+'<br>Read menus · '+diet+'<br>Exclude '+(avoid.join(', ')||'no allergens')+'<br>Check cart · ₹'+total()+'</small></details></div></div>'}
+function chat(){return '<div class="bubble">'+esc(query)+'</div>'+bot(answer)+cards(results.filter(safe))+'<div class="opts">'+['Make it two','Less spicy','Under ₹200'].map(x=>btn(x,'ask'+x,'chip')).join('')+'</div><form class="ask"><input aria-label="Message Genie" placeholder="Ask Genie for a dish or a change…" required>'+btn('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>',18,'','Voice order')+btn('↑','submit','send','Send message')+'</form>'}
+function screen(){
+let m=meals[id],o=order||{cart:{0:1},address,city},status=['Order placed','Accepted','Preparing your food','Out for delivery','Delivered']
+switch(page){
+case 0:return chat()
+case 1:case 2:{
+let list=meals.map((_,i)=>i).filter(i=>safe(i)&&(page==1||meals[i][5]==m[5])&&(!filter||filter=='Mild'&&meals[i][3]<3||filter=='Spicy'&&meals[i][3]>=3||filter=='Under ₹200'&&meals[i][1]<200))
+return '<h1>'+(page==1?'Explore '+esc(city):m[5])+'</h1><div class="opts">'+['All','Spicy','Mild','Under ₹200'].map(x=>btn(x,'filter'+x,'chip '+((filter||'All')==x?'chosen':''))).join('')+'</div>'+(list.length?cards(list):'<p>No dishes match those filters.</p>')}
+case 3:return art(id,'big')+row('<h2>'+m[0]+'</h2>','<h2>₹'+m[1]+'</h2>')+btn(m[5]+' · View menu',2,'link')+'<p>Vegetarian · '+m[2]+' minutes · Spice '+m[3]+'/5</p><p>'+(m[4]?'Contains '+m[4]:'No allergens listed')+'</p>'+(safe(id)?cta('Add to cart · ₹'+m[1],'add'+id):'<div class="warn">This dish conflicts with your food preferences.</div>'+cta('Find another dish',1))
+case 4:return '<h1>Your cart</h1>'+bill(true)
+case 5:case 6:case 23:return '<h1>'+pages[page]+'</h1>'+bill(false)+(count()?btn('Edit delivery address',13,'link')+(page==23?'<div class="warn">Your usual budget is ₹'+budget+'. Allow ₹'+total()+' for this order only?</div>'+cta('Approve once','approve'):page==6?'<div class="warn">This order exceeds ₹2,000. Please confirm once more.</div>'+cta('Confirm ₹'+total()+' order','place'):cta('Yes, place order · ₹'+total(),'yes'))+btn('Edit cart',4):'')
+case 7:case 8:case 9:case 10:return '<small>Order #TG1042 · '+esc(o.address)+'</small><h1>'+(page==8?'Cancel your order?':page==9?'Order cancelled':status[page==10?4:step])+'</h1>'+lines(o.cart,false)+row('Total','₹'+total(o.cart))+(page==8?cta('Keep order',7)+btn('Yes, cancel order','cancel'):page==9||page==10?cta('Order again','repeat')+btn('View orders',11):status.map((x,k)=>'<div class="'+(k<=step?'tag':'dim')+'">'+(k<=step?'●':'○')+'　'+x+'</div>').join('')+cta('Preview next update','next')+(step<2?btn('Cancel order',8):''))
+case 11:return '<h1>Your orders</h1>'+(order?row('#TG1042 · ₹'+total(order.cart),btn(order.cancel?'Cancelled':status[step],order.cancel?9:step==4?10:7,'link')):'')+'<div class="rule">Yesterday · Delivered</div>'+lines({2:1},false)+cta('Reorder masala dosa','reorder')
+case 12:return '<h1>Hi, '+esc(name)+'</h1>'+row('Delivery address',btn(esc(address)+' ›',13,'link'))+row('Food preferences',btn(diet+' ›',14,'link'))+row('Usual budget',btn('₹'+budget+' ›',14,'link'))+cta('Your orders',11)+btn('Sign out','logout')
+case 13:return '<h1>Where to deliver?</h1>'+field('Street or neighbourhood',address)+select('City',['Bengaluru','Chennai','Delhi','Hyderabad','Mumbai','Pune'],city)+cta('Save address','saveaddress')
+case 14:return '<h1>Food preferences</h1>'+select('Diet',['Vegetarian','Jain','Eggetarian','Non-vegetarian'],diet)+'<b>Allergens to avoid</b><div class="opts">'+['Peanut','Dairy','Egg','Gluten','Shellfish','Soy','Tree nut'].map(x=>'<label class="chip"><input type="checkbox" '+(avoid.includes(x)?'checked':'')+' value="'+x+'"> '+x+'</label>').join('')+'</div>'+field('Usual budget in ₹',budget,'number')+cta('Save preferences','savepref')
+case 15:case 16:return '<h1>'+(page==15?'Welcome back':'Join Twiggy')+'</h1><small>Demo account · Use sample details only</small>'+(page==16?field('First name','Raj'):'')+field('Email','raj@example.com','email')+field('Password','demo-pass','password')+cta(pages[page],'login')+btn(page==15?'Create an account':'Already a member? Sign in',page==15?16:15)
+case 17:return '<h1>Dinner together</h1><p>Everyone adds their own picks. You review the total and confirm.</p>'+row('Group code','<b>TG-4821</b>')+cta('Start group cart','group')
+case 18:return '<h1>Voice order</h1><p>Sample transcript</p><div class="bubble">Kuch spicy dikhao, ₹300 ke andar</div>'+cta('Send to Genie','askKuch spicy dikhao, ₹300 ke andar')
+case 19:return bot('What are you in the mood for?')+btn('Something spicy','askSomething spicy','chip')+btn('A mild meal','askMild','chip')
+case 20:return '<h1>No matching dishes</h1><p>I couldn’t find that in the sample menu with your filters.</p>'+cta('Explore available food',1)+btn('Check preferences',14)
+case 21:return '<h1>Your cart is empty</h1>'+cta('Browse dishes',1)
+case 22:return '<h1>Allergy check</h1>'+art(4,'big')+'<p>Lemon rice contains peanuts. With a peanut allergy, Genie blocks this dish before it reaches your cart.</p>'+cta('See alternatives',1)
+}}
+function render(){
+const wide=page<=3
+root.innerHTML='<header>'+btn(logo+'Twiggy Genie',0,'logo')+(page==15||page==16?'':'<nav>'+[0,1,11].map(i=>btn(pages[i],i,page==i?'active':'')).join('')+btn('Cart ('+count()+')',4,'mobile')+'</nav><div class="row">'+btn('⌖ '+esc(address.slice(0,16))+' ⌄',13,'place')+btn(esc(name[0].toUpperCase()),12,'avatar','Profile')+'</div>')+'</header>'+(note?'<div role="status" class="warn">'+esc(note)+'</div>':'')+(wide?'<div class="layout"><main>'+screen()+'</main><aside>'+row('<h2>Your cart</h2>',btn('Edit',4,'link'))+bill(true)+'</aside></div>':'<section class="sheet">'+(page!=15&&page!=16?'<div>'+btn('‹ Back',page==8?7:page==13||page==14?12:0,'link')+'</div>':'')+screen()+'</section>')+'<div class="bar"><label>Preview　<select aria-label="Preview screen">'+pages.map((x,i)=>'<option value="'+i+'" '+(i==page?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'+btn('Reset demo','reset')+'</div>'
+note=''
+}
+function ask(x){
+query=x;page=0
+if(/^(yes|confirm)$/i.test(x))return review()
+if(/make it|two|2 portions/i.test(x)){if(Object.keys(cart).length!=1){page=19;return}let k=+Object.keys(cart)[0];cart[k]=2;approved=0;results=[k];answer='Two portions of '+meals[k][0]+'. Your total is ₹'+total()+'.';return}
+if(/nice|anything|^food$|^hi$/i.test(x)){page=19;return}
+let limit=+(x.match(/[0-9]+/)||[9999])[0],mild=/less spicy|mild/i.test(x),term=(x.toLowerCase().match(/paneer|biryani|dosa|rice|idli/)||[''])[0]
+results=meals.map((_,i)=>i).filter(i=>safe(i)&&meals[i][1]<limit&&(mild?meals[i][3]<3:(!/spicy/i.test(x)||meals[i][3]>=3)&&meals[i][0].toLowerCase().includes(term))).slice(0,2)
+if(!results.length){page=20;return}
+answer=mild?'Here are milder options. Choose one to change your meal.':'These picks fit your preferences.'
+if(/swap|replace/i.test(x)&&count()){let q=count();cart={[results[0]]:q};approved=0;answer='Swapped to '+meals[results[0]][0]+'. Review the new total.'}
+}
+function review(){page=!count()?21:total()>budget&&approved!=total()?23:5}
+root.onchange=e=>{
+if(e.target.getAttribute('aria-label')!='Preview screen')return
+page=+e.target.value;filter=''
+if([5,6,23].includes(page)){id=meals.findIndex((_,i)=>safe(i));cart={[id]:page==6?Math.ceil(2001/meals[id][1]):page==23?Math.floor(budget/meals[id][1])+1:1};approved=0}
+if(page==21)cart={}
+if([7,8,9,10].includes(page)){step=page==10?4:0;order={cart:{0:1},address,city,cancel:page==9}}
+render()}
+root.onsubmit=e=>{e.preventDefault();let x=root.querySelector('.ask input').value.trim();if(x){ask(x);render()}}
+root.onclick=e=>{
+let el=e.target.closest('button');if(!el)return
+let a=el.dataset.a,k=+a.match(/[0-9]+$/)?.[0],inputs=[...root.querySelectorAll('.sheet input')],sel=root.querySelector('.sheet select')
+if(a=='submit')return root.querySelector('form').requestSubmit()
+if(a=='reset'){page=id=step=approved=0;cart={0:1};results=[0,1];address='Indiranagar';city='Bengaluru';budget=500;avoid=['Peanut'];diet='Vegetarian';name='Raj';order=null;filter='';group=false;query='Something spicy and veg under ₹300';answer='Two picks under ₹300, both within 30 minutes.'}
+else if(!isNaN(+a)){page=+a;filter=''}
+else if(a.startsWith('filter'))filter=a=='filterAll'?'':a.slice(6)
+else if(a.startsWith('ask'))ask(a.slice(3))
+else if(a.startsWith('dish')){id=k;page=3}
+else if(/^(minus|plus|add|switch)/.test(a)){
+if(!safe(k))return
+let current=Object.keys(cart)[0]
+if(a.startsWith('switch'))cart={}
+else if(current!=null&&meals[current][5]!=meals[k][5]){
+render();root.querySelector('main').innerHTML='<h2>Change restaurant?</h2><p>Adding '+meals[k][0]+' will replace your cart from '+meals[current][5]+'.</p>'+cta('Replace cart','switch'+k)+btn('Keep current cart',4);return}
+cart[k]=Math.min(99,(cart[k]||0)+(a.startsWith('minus')?-1:1));if(!cart[k])delete cart[k];approved=0;if(page==3||a.startsWith('switch'))page=4
+}
+else if(a=='review')review()
+else if(a=='approve'){approved=total();page=5}
+else if(a=='yes'||a=='place'){
+if(total()>2000&&page==5)page=6
+else{order={cart:{...cart},address,city};cart={};step=0;page=7;approved=0}}
+else if(a=='next'){if(!order)order={cart:{0:1},address,city};if(++step==4)page=10}
+else if(a=='cancel'){order.cancel=true;page=9}
+else if(a=='repeat'||a=='reorder'){let c=a=='repeat'?order.cart:{2:1};if(Object.keys(c).every(safe)){cart={...c};page=4;approved=0}else page=20}
+else if(a=='group'){group=true;page=4}
+else if(a=='logout'){page=15;cart={};order=null;approved=0}
+else if(a=='login'||a=='saveaddress'||a=='savepref'){
+if(inputs.some(x=>!x.reportValidity()||!x.value.trim()))return
+approved=0
+if(a=='login'){if(page==16)name=inputs[0].value.trim();page=page==16?13:0}
+if(a=='saveaddress'){address=inputs[0].value;city=sel.value;page=14}
+if(a=='savepref'){budget=Math.max(1,Math.min(10000,Math.round(+inputs.at(-1).value)));diet=sel.value;avoid=inputs.filter(x=>x.checked).map(x=>x.value);for(let j in cart)if(!safe(j))delete cart[j];ask('Show me dinner options');note='Saved your preferences. Cart checked.'}
+}
+render()}
+render()
+if(globalThis.Tweak){const theme={green:'#096348'};const tweak=new Tweak({container:root,onChange:()=>root.style.setProperty('--green',theme.green)});tweak.addColorPicker(theme,'green',{label:'Primary action',reference:'--green'})}
+})()
+</script>

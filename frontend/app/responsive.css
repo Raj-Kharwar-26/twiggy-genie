@@ -1,0 +1,753 @@
+body {
+  margin: 0;
+  background: #f4f0e8;
+}
+#tg {
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+#tg .layout {
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) clamp(315px, 31.5%, 410px);
+}
+#tg .turn,
+#tg .stack,
+#tg .item {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+#tg .item {
+  gap: 13px;
+}
+#tg .previous {
+  align-self: flex-start;
+  color: var(--accent);
+  font-size: 14px;
+}
+#tg .bot h1 {
+  font-size: clamp(22px, 2.8cqw, 32px);
+  letter-spacing: -0.9px;
+  line-height: 1.12;
+  margin: 0 0 6px;
+}
+#tg .ask {
+  margin-top: 0;
+}
+#tg .tag i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #327142;
+  background: radial-gradient(#327142 45%, transparent 48%);
+  margin-right: 2px;
+}
+#tg footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 3%;
+  font-size: 13px;
+  color: #606a7a;
+  background: white;
+  border-top: 1px solid #e4dfd5;
+}
+#tg .done {
+  font-weight: 700;
+}
+#tg .done svg {
+  color: #197245;
+}
+#tg .ask input {
+  min-height: 36px;
+}
+#tg .grid {
+  row-gap: 25px;
+}
+#tg .chip input {
+  accent-color: #152641;
+}
+#tg .sheet-stage {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: clamp(20px, 4dvh, 48px) clamp(14px, 3vw, 40px);
+  background: #f1ede5;
+}
+#tg .sheet-stage .sheet {
+  width: min(100%, 600px);
+  justify-self: center;
+  align-self: center;
+  margin: 0;
+  min-height: 0;
+  padding: clamp(24px, 3.6vw, 40px);
+  gap: clamp(16px, 2dvh, 22px);
+  background: white;
+  border: 1px solid #ded7ca;
+  border-radius: 22px;
+  box-shadow: 0 16px 42px #14244314, 0 3px 8px #1424430a;
+}
+#tg .sheet > h1 {
+  font-size: clamp(26px, 3vw, 32px);
+  letter-spacing: -0.9px;
+}
+#tg .sheet > .previous {
+  margin: -6px 0 -4px -4px;
+}
+#tg .sheet-stage .sheet:is([data-screen="Sign in"],[data-screen="Create account"]) {
+  width: min(100%, 464px);
+  text-align: center;
+}
+#tg .sheet > .mark {
+  align-self: center;
+  width: 50px;
+  height: 50px;
+  padding: 6px;
+}
+#tg .sheet .field {
+  text-align: left;
+}
+#tg .sheet > .stack > small {
+  margin-top: -6px;
+}
+#tg .sheet .field :is(input,select) {
+  border-color: #d5d9e0;
+}
+#tg .identity span {
+  display: grid;
+  place-items: center;
+  background: #ffe8b3;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 19px;
+  font-weight: 800;
+  flex: none;
+}
+#tg .sheet[data-screen="Profile"] > .line {
+  border-bottom: 1px solid #ece9e2;
+  padding-bottom: 10px;
+  margin-bottom: -5px;
+}
+#tg .sheet .item.rule {
+  border-top-style: solid;
+  border-color: var(--line);
+}
+#tg .sheet .item.rule > .line .link {
+  background: #eef3fa;
+  border-radius: 9px;
+  padding-inline: 12px;
+}
+@media (min-width: 600px) {
+  #tg .sheet div.item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #tg .sheet div.item > .line {
+    flex-wrap: nowrap;
+    gap: 24px;
+  }
+}
+@media (max-height: 750px) {
+  #tg .sheet-stage { padding-block: 16px; }
+  #tg .sheet-stage .sheet { padding-block: 22px; gap: 14px; }
+  #tg .sheet .stack { gap: 14px; }
+}
+#tg .field input,
+#tg .field select {
+  background: white;
+}
+#tg button:disabled {
+  opacity: 0.5;
+}
+#tg .link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#tg .logo {
+  white-space: nowrap;
+}
+
+#tg nav {
+  gap: clamp(16px, 2.4vw, 36px);
+  font-size: 17px;
+}
+#tg .place {
+  font-size: 15px;
+}
+#tg .layout {
+  min-height: 0;
+}
+#tg main {
+  padding: clamp(20px, 3.3vh, 40px) 5%;
+  gap: clamp(16px, 2.4vh, 28px);
+}
+#tg aside {
+  position: sticky;
+  top: 16px;
+  margin-top: clamp(20px, 3.3vh, 40px);
+}
+#tg .turn {
+  gap: clamp(16px, 2.4vh, 28px);
+}
+#tg .grid {
+  column-gap: clamp(16px, 1.6vw, 26px);
+}
+#tg .ask input {
+  font-size: 16px;
+}
+#tg .ask button {
+  min-width: 38px;
+}
+#tg .chip {
+  min-height: 38px;
+}
+#tg .field,
+#tg .row,
+#tg .line > *,
+#tg .bot > div,
+#tg .item {
+  min-width: 0;
+}
+#tg .mini {
+  width: 58px;
+  height: 58px;
+}
+#tg footer {
+  padding-block: 4px;
+}
+#tg .big {
+  max-height: 45dvh;
+}
+#tg .photo {
+  container-type: size;
+}
+#tg .photo:before {
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: max(100cqw, 150cqh);
+  height: max(100cqh, 66.667cqw);
+  background-size: 201% 302%;
+  background-position: calc(var(--x) * 100%) calc(var(--y) * 50%);
+}
+#tg .art .photo {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+#tg .turn button.art {
+  max-height: clamp(140px, calc(100dvh - 595px), 320px);
+}
+#tg main:not(:has(.turn)) .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+}
+#tg main:not(:has(.turn)) article:only-child {
+  max-width: 425px;
+  width: 100%;
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  #tg header {
+    padding-block: 11px;
+  }
+  #tg main {
+    padding-block: 16px;
+    gap: 13px;
+  }
+  #tg .turn {
+    gap: 13px;
+  }
+  #tg .bubble {
+    padding: 9px 15px;
+  }
+  #tg .bot h1 {
+    font-size: 26px;
+    margin-bottom: 3px;
+  }
+  #tg .turn button.art {
+    max-height: clamp(135px, calc(100dvh - 496px), 280px);
+  }
+  #tg .info {
+    gap: 3px;
+    padding-top: 8px;
+  }
+  #tg aside {
+    margin-top: 16px;
+    gap: 14px;
+    padding-block: 17px;
+  }
+  #tg .ask {
+    padding-block: 7px;
+  }
+  #tg .sheet {
+    gap: 14px;
+    padding-block: 16px;
+  }
+  #tg .item {
+    gap: 9px;
+  }
+}
+@container (max-width: 980px) {
+  #tg .layout {
+    grid-template-columns: minmax(0, 1fr) 285px;
+  }
+  #tg aside {
+    margin-inline: 14px;
+    padding: 18px;
+    gap: 15px;
+  }
+  #tg main {
+    padding-inline: 4%;
+  }
+  #tg .place {
+    display: none;
+  }
+  #tg .info button.name {
+    font-size: 18px;
+  }
+  #tg main:not(:has(.turn)) .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width:740px) {
+  #tg .layout {
+    display: block;
+    background: var(--paper);
+  }
+  #tg .mobile {
+    display: flex;
+  }
+  #tg aside {
+    display: none;
+  }
+  #tg nav {
+    order: 3;
+    justify-content: space-between;
+    width: 100%;
+    gap: 5px;
+    font-size: 15px;
+  }
+  #tg header {
+    gap: 6px;
+    padding: 9px 4%;
+  }
+  #tg .logo {
+    font-size: 22px;
+  }
+  #tg .logo svg {
+    width: 34px;
+  }
+  #tg .ask {
+    padding: 7px 7px 7px 12px;
+    gap: 4px;
+  }
+  #tg .ask input {
+    font-size: 16px;
+  }
+  #tg .sheet {
+    padding: 22px 5%;
+  }
+  #tg .sheet-stage {
+    padding: 18px 14px;
+  }
+  #tg .sheet-stage .sheet {
+    padding: 24px 22px;
+    border-radius: 18px;
+  }
+  #tg button {
+    min-height: 40px;
+  }
+  #tg .step button {
+    height: 40px;
+    width: 32px;
+  }
+  #tg .grid {
+    row-gap: 18px;
+  }
+  #tg .opts {
+    gap: 6px;
+  }
+  #tg .chip {
+    padding: 6px 10px;
+  }
+  #tg .turn button.art {
+    max-height: none;
+  }
+  #tg main {
+    padding-block: 18px;
+  }
+  #tg .turn,
+  #tg main {
+    gap: 16px;
+  }
+  #tg .bot h1 {
+    font-size: 22px;
+  }
+  #tg footer {
+    padding-bottom: max(5px, env(safe-area-inset-bottom));
+  }
+}
+@container (max-width: 500px) {
+  #tg .grid,
+  #tg main:not(:has(.turn)) .grid {
+    grid-template-columns: 1fr;
+  }
+  #tg article {
+    display: grid;
+    grid-template-columns: 33% minmax(0, 1fr);
+    gap: 12px;
+  }
+  #tg button.art {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  #tg .info {
+    padding: 2px 0;
+    gap: 4px;
+  }
+  #tg .info button.name {
+    font-size: 17px;
+  }
+  #tg .info .line {
+    gap: 3px;
+  }
+  #tg .bubble {
+    padding: 10px 14px;
+  }
+  #tg .ask input::placeholder {
+    font-size: 14px;
+  }
+}
+@container (max-width:370px) {
+  #tg nav {
+    font-size: 14px;
+  }
+  #tg .chip {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  #tg .info button.name {
+    font-size: 16px;
+  }
+  #tg .bot h1 {
+    font-size: 20px;
+  }
+  #tg .mark {
+    width: 36px;
+    height: 36px;
+  }
+  #tg .step {
+    gap: 4px;
+  }
+  #tg footer {
+    font-size: 12px;
+  }
+}
+@media (pointer: coarse) {
+  #tg .step button,
+  #tg .chip,
+  #tg .add,
+  #tg nav button,
+  #tg .ask button {
+    min-height: 44px;
+  }
+  #tg .step button {
+    width: 36px;
+  }
+  #tg .send {
+    width: 44px;
+  }
+}
+#tg .layout.no-cart {
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--paper);
+}
+#tg .no-cart main {
+  width: 100%;
+  max-width: 1260px;
+  margin-inline: auto;
+}
+#tg .cart-toggle {
+  background: #ffbf42;
+  color: #11213f;
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  font-size: 15px;
+}
+#tg .cart-toggle span {
+  border-left: 1px solid #11213f55;
+  padding-left: 8px;
+}
+#tg .cart-toggle[aria-expanded="true"] {
+  background: #fff4d9;
+}
+#tg.chat-page {
+  height: 100dvh;
+  min-height: 540px;
+}
+#tg.chat-page .layout {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+#tg.chat-page main {
+  min-height: 0;
+  gap: 0;
+  padding: 0 clamp(16px, 3vw, 48px);
+  container-type: inline-size;
+}
+#tg.chat-page aside {
+  overflow: auto;
+  max-height: calc(100% - 40px);
+  position: static;
+}
+#tg .chat-heading,
+#tg .conversation,
+#tg .compose {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+}
+#tg .chat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: clamp(8px, 1.7vh, 18px) 0;
+}
+#tg .chat-heading h1 {
+  font-size: 21px;
+  letter-spacing: -0.65px;
+}
+#tg .new-chat {
+  font-size: 14px;
+  color: var(--accent);
+}
+#tg .conversation {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: clamp(14px, 3vh, 32px) 0;
+}
+#tg .conversation > * {
+  flex-shrink: 0;
+}
+#tg .conversation > :only-child {
+  margin-block: auto;
+}
+#tg .welcome {
+  text-align: center;
+  padding: 6vh 5%;
+}
+#tg .welcome .mark {
+  margin: 0 auto 14px;
+}
+#tg .welcome p {
+  margin-top: 8px;
+  color: var(--mut);
+}
+#tg .turn + .turn {
+  margin-top: 26px;
+}
+#tg .turn .bot h2 {
+  font-size: clamp(19px, 3cqw, 25px);
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+#tg .turn .bot .mark {
+  width: 39px;
+  height: 39px;
+}
+#tg .conversation .turn {
+  gap: clamp(12px, 2.2vh, 22px);
+}
+#tg .compose {
+  display: grid;
+  gap: 12px;
+  padding: 10px 0 clamp(12px, 2.4vh, 28px);
+}
+#tg .compose .ask {
+  box-shadow: 0 3px 14px #1424430b;
+}
+#tg .conversation .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+#tg .conversation article {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 10px;
+}
+#tg .conversation article button.art {
+  height: 100%;
+  min-height: 134px;
+  max-height: none;
+  aspect-ratio: auto;
+  border-radius: 11px;
+}
+#tg .conversation .info {
+  padding: 4px 4px 4px 0;
+  gap: 4px;
+  min-width: 0;
+}
+#tg .conversation button.name {
+  font-size: 18px;
+}
+#tg .conversation .info b {
+  font-size: 17px;
+}
+#tg .conversation .add {
+  padding: 6px 16px;
+}
+#tg .conversation .grid:has(article:only-child) {
+  grid-template-columns: minmax(0, 460px);
+}
+@container (max-width:680px) {
+  #tg .conversation .grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #tg .conversation article {
+    grid-template-columns: 30% minmax(0, 1fr);
+    gap: 11px;
+    padding: 8px;
+  }
+  #tg .conversation article button.art {
+    min-height: 110px;
+  }
+  #tg .conversation .info {
+    padding: 0;
+    gap: 2px;
+  }
+}
+@container (max-width:740px) {
+  #tg .cart-toggle {
+    display: none;
+  }
+  #tg.chat-page .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #tg .chat-heading h1 {
+    font-size: 18px;
+  }
+  #tg .chat-heading {
+    padding: 4px 0;
+  }
+  #tg .compose {
+    gap: 7px;
+  }
+  #tg .conversation button.name {
+    font-size: 16px;
+  }
+}
+@media (max-height: 700px) {
+  #tg .chat-heading {
+    padding-block: 5px;
+  }
+  #tg .compose {
+    padding-block: 6px 10px;
+    gap: 7px;
+  }
+  #tg .conversation {
+    padding-block: 10px;
+  }
+}
+
+
+#tg .voice-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+#tg .voice-bar select {
+  width: auto;
+  min-height: 36px;
+  padding: 5px 10px;
+  font: inherit;
+  border-radius: 18px;
+  background: white;
+  color: var(--ink);
+}
+#tg .ask .voice-stop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  width: auto;
+  padding: 0 14px;
+  background: var(--ink);
+  color: white;
+  border-radius: 24px;
+  font-weight: 700;
+}
+#tg .live-orders {
+  width: 100%;
+  max-width: 960px;
+  max-height: 23%;
+  margin-inline: auto;
+  overflow-y: auto;
+  flex: none;
+}
+#tg .live-order {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 0 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#tg .live-order button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  min-width: 34px;
+}
+#tg .live-detail { flex: 1; text-align: left; padding: 8px 2px; gap: 10px; }
+#tg .live-symbol {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffedc6;
+  color: #12233f;
+  flex: none;
+}
+#tg .live-copy { flex: 1; min-width: 0; font-size: 15px; }
+#tg .live-copy small {
+  display: block;
+  font-size: 13px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#tg .live-progress { display: flex; gap: 4px; width: min(24%, 165px); }
+#tg .live-progress span { flex: 1; height: 5px; background: var(--line); border-radius: 5px; }
+#tg .live-progress .reached { background: #ffbc35; }
+@container (max-width: 440px) {
+  #tg .live-progress { display: none; }
+  #tg .live-copy { font-size: 14px; }
+}
