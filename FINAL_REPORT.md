@@ -58,6 +58,10 @@ The user repeated the conversation on the laptop after the fix and confirmed bot
 
 Group orders now have persisted rooms with invite links, a participant list, live menu suggestions and a host review step. Friends sign in, open the invite link and suggest a dish with a quantity. The host can accept a suggestion into their own cart, where the existing catalogue, allergy, restaurant, budget and checkout checks still apply. Room changes refresh every five seconds. Alembic migration `0006_groups` is applied locally. Frontend typecheck and Python syntax compilation passed. A two-session Chrome check verified the guest invite, guest suggestion of Mysore Masala Dosa, host acceptance, persisted `ADDED` status and that only the host cart changed.
 
+## Public repository
+
+Published the project to [Raj-Kharwar-26/twiggy-genie](https://github.com/Raj-Kharwar-26/twiggy-genie) on `main`. The initial commit contains 153 files. The root generated `node_modules` folder was removed. `.env` files, local agent configuration and dependency caches are excluded. A fresh-clone setup check remains open in the [implementation checklist](IMPLEMENTATION_CHECKLIST.md).
+
 ## Verification before voice support
 
 - All 24 backend tests passed against PostgreSQL. Coverage includes ownership, quote expiry and reuse, high-value approval and eight hostile catalogue fixtures.

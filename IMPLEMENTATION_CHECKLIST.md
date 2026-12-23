@@ -64,7 +64,8 @@ This is the working status for the current project. Keep this checklist current:
 - [x] Typecheck, production build and all 12 Chrome tests passed across runs after updating budget approval tests for the inline buttons. Verified the voice bar at 13 viewport sizes and HTTP 200 from the frontend and API readiness endpoint.
 - [x] Tested voice on the laptop’s Realtek microphone and speakers in Chrome. The user confirmed clear audio and automatic listening. Fixed a misrecognized ₹500 follow-up and the switch from desserts to spicy dishes. All 27 backend tests passed, including a replay of the three captured turns.
 - [x] User confirmed the post-fix laptop retest. The production build and all three automated Chrome voice tests passed.
-- [ ] Confirm the public GitHub repository was created after the brief unlocked and verify setup from a fresh clone.
+- [x] Created the public GitHub repository `Raj-Kharwar-26/twiggy-genie` and pushed the 153-file initial commit to `main`.
+- [ ] Verify setup from a fresh clone.
 - [x] Added GitHub Actions checks for MCP schemas, frontend build/typecheck and PostgreSQL-backed backend tests. Local secret setup, Alembic, dataset import, Gemini configuration and evaluation steps are documented in `backend/README.md`.
 - [ ] Deploy the web app, backend/MCP service, worker, and managed database in the selected hosting setup.
 - [ ] Verify deployed health, auth isolation, MCP discovery, safe order flow, and cancellation.
