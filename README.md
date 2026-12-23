@@ -67,3 +67,9 @@ From the activated backend environment run `python -m pytest -q tests` and `pyth
 | [Earlier Gemini after retries](backend/reports/gemini-20261223-091912.json) | 34/40 (85%) | 0 | 2.975 | 3,907 / 8,295 ms | $0.000927 |
 
 The [first Gemini run](backend/reports/gemini-20261223-090722.json) passed 28/40 with seven missing model responses. [Retrying missing responses](backend/reports/gemini-20261223-091014.json) left one missing, then retrying case 38 completed coverage. Combined latency and cost count retained attempts only. The estimate uses 1,385 input and 387 output tokens at $0.25 and $1.50 per million respectively, excluding free-tier adjustments and discarded attempts. The Gemini benchmark predates the allergy fix.
+
+## Deploy to Render
+
+The root [Render Blueprint](render.yaml) defines the Next.js web service, FastAPI/MCP API, order worker and PostgreSQL database in Singapore. It uses the internal Render network for web-to-API and service-to-database traffic. Initial API deployment applies Alembic migrations and imports the bundled dataset; later imports of the same dataset are skipped. `LLM_API_KEY` is requested as a Render secret and is never stored in this repository. Evaluation-token creation stays disabled.
+
+Connect this GitHub repository to Render, create a Blueprint from `render.yaml`, set the requested Gemini key in Render, review its resource plan and deploy. The current plan is about **$27.30/month** before bandwidth: three $7/month always-on services, a $6/month 256 MB Postgres instance and $0.30/month for 1 GB database storage. Render bills prorated usage; see its [current pricing](https://render.com/pricing). Deployed URLs and remote health/MCP/order-flow checks remain pending until the Blueprint is created in an authenticated Render workspace.

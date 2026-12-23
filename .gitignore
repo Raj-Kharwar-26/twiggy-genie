@@ -11,6 +11,8 @@ node_modules/
 !**/.env.example
 .next/
 **/.next/
+.next-render/
+**/.next-render/
 .venv/
 **/.venv/
 __pycache__/

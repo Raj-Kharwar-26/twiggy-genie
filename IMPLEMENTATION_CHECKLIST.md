@@ -67,9 +67,10 @@ This is the working status for the current project. Keep this checklist current:
 - [x] Created the public GitHub repository `Raj-Kharwar-26/twiggy-genie` and pushed the 153-file initial commit to `main`.
 - [ ] Verify setup from a fresh clone.
 - [x] Added GitHub Actions checks for MCP schemas, frontend build/typecheck and PostgreSQL-backed backend tests. Local secret setup, Alembic, dataset import, Gemini configuration and evaluation steps are documented in `backend/README.md`.
-- [ ] Deploy the web app, backend/MCP service, worker, and managed database in the selected hosting setup.
+- [x] Prepared the Render Blueprint, API and frontend container builds, internal service URL wiring, production Gemini secret prompt, DB migrations and idempotent dataset import. TypeScript, frontend production build, YAML parsing and API container build passed locally. Docker Desktop disconnected during the frontend image build after `npm ci`.
+- [ ] Create and deploy the Render Blueprint after approving the estimated $27.30/month before bandwidth and signing into the Render workspace. No Render account credentials or CLI are configured in this environment.
 - [ ] Verify deployed health, auth isolation, MCP discovery, safe order flow, and cancellation.
-- [ ] Update architecture, walkthrough, deployment and evaluation pack documents with final deployment-specific settings after a hosting platform is selected.
+- [ ] Update architecture, walkthrough, deployment and evaluation pack documents with deployed URLs and remote verification evidence.
 
 ## Brief review and remaining verification
 
@@ -93,6 +94,6 @@ This is the working status for the current project. Keep this checklist current:
 ## Current blockers / risks to resolve
 
 - The development frontend returned HTTP 200 on port 3000. Backend readiness and PostgreSQL passed on port 8000. Keep the worker running for simulated order updates.
-- Deployment and deployed health checks require a hosting target, domain, managed database and production secrets. None were supplied, so the application remains local.
+- Render has been selected and deployment configuration is prepared. Live provisioning is pending Render account access and approval of the estimated monthly spend. The application remains local until then.
 - [Final report](FINAL_REPORT.md) lists six unsuccessful cases and links to the raw results. Delivery estimates use city-centre coordinates. Shared-link group ordering passed a two-account local browser check. Voice input requires browser speech recognition.
 

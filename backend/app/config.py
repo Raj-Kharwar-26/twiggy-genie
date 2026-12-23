@@ -19,6 +19,12 @@ class Settings(BaseSettings):
             self.llm_provider = "gemini" if self.llm_api_key else "local"
         if self.llm_provider not in {"local", "gemini"}:
             raise ValueError("Unsupported LLM provider")
+        # Render Postgres provides a standard postgres:// URL, while SQLAlchemy
+        # uses psycopg 3 explicitly in this project.
+        if self.database_url.startswith("postgres://"):
+            self.database_url = "postgresql+psycopg://" + self.database_url.removeprefix("postgres://")
+        elif self.database_url.startswith("postgresql://"):
+            self.database_url = "postgresql+psycopg://" + self.database_url.removeprefix("postgresql://")
         return self
     database_url: str = "postgresql+psycopg://twiggy:twiggy_local_only@127.0.0.1:5433/twiggy_genie"
     enable_eval_endpoint: bool = False

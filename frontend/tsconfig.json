@@ -30,6 +30,8 @@
     "**/*.mts",
     "**/*.ts",
     "**/*.tsx",
+    ".next-render/types/**/*.ts",
+    ".next-render/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

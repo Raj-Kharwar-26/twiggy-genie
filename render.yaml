@@ -1,0 +1,68 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: docker
+    region: singapore
+    plan: 0.5c-512mb
+    dockerfilePath: ./backend/Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /health/ready
+    preDeployCommand: python -m alembic upgrade head && python -m app.import_catalogue
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.1-flash-lite
+      - key: LLM_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: twiggy-genie-db
+          property: connectionString
+      - key: ENABLE_EVAL_ENDPOINT
+        value: "false"
+      - key: ACCESS_TOKEN_TTL_HOURS
+        value: "24"
+      - key: CORS_ORIGINS
+        value: "[]"
+
+  - type: worker
+    name: twiggy-genie-order-worker
+    runtime: docker
+    region: singapore
+    plan: 0.5c-512mb
+    dockerfilePath: ./backend/Dockerfile.render
+    dockerContext: .
+    dockerCommand: python -m app.worker
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: twiggy-genie-db
+          property: connectionString
+
+  - type: web
+    name: twiggy-genie-web
+    runtime: docker
+    region: singapore
+    plan: 0.5c-512mb
+    dockerfilePath: ./frontend/Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: TWIGGY_API_URL
+        fromService:
+          name: twiggy-genie-api
+          type: web
+          property: hostport
+
+databases:
+  - name: twiggy-genie-db
+    region: singapore
+    plan: 0.1c-256mb
+    databaseName: twiggy_genie
+    user: twiggy
+    diskSizeGB: 1

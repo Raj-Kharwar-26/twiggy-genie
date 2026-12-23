@@ -1,0 +1,12 @@
+FROM node:24-bookworm-slim
+
+WORKDIR /app
+ENV TWIGGY_BUILD_DIST=.next-render
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+ENV NODE_ENV=production
+EXPOSE 10000
+CMD ["sh", "-c", "exec npm start -- --hostname 0.0.0.0 --port ${PORT:-10000}"]

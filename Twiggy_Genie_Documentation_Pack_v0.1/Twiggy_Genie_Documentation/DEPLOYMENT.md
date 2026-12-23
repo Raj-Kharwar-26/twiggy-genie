@@ -2,13 +2,18 @@
 
 ## 1. Deployment topology
 
-- Next.js frontend: Vercel or equivalent.
-- FastAPI + MCP: long-running container service supporting Streamable HTTP.
-- Order simulator: separate worker container.
-- PostgreSQL: managed service with backups and TLS.
-- Secrets: platform secret manager.
+- Provider selected: Render.
+- Next.js frontend: Render Docker web service.
+- FastAPI + MCP: Render Docker web service supporting Streamable HTTP.
+- Order simulator: separate Render Docker background worker.
+- PostgreSQL: Render managed PostgreSQL in the Singapore region.
+- Secrets: Render environment secret (`LLM_API_KEY`); never commit the value.
+- Blueprint: repository-root `render.yaml`.
+- Frontend-to-API and service-to-DB traffic use Render's private service network.
+- API readiness check: `/health/ready`; evaluation token route remains disabled.
+- First API deployment applies Alembic migrations and imports the bundled catalogue. Repeated imports of the same dataset digest are skipped.
 
-Confirm hosting platform supports persistent HTTP streaming and the MCP Streamable HTTP requirements before deployment.
+The configured always-on plan is approximately $27.30/month before bandwidth: three $7/month services, $6/month PostgreSQL compute and $0.30/month for 1 GB storage. Verify current rates and the final Render Blueprint plan before provisioning. Remote URLs and health, MCP, auth-isolation and order-flow checks are pending workspace authorization and first deployment.
 
 ## 2. Release sequence
 

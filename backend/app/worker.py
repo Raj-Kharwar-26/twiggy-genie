@@ -1,7 +1,7 @@
 """Run independently with python -m app.worker."""
 import logging
 from time import sleep
-from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.db import SessionLocal
 from app.lifecycle import advance_due
@@ -14,7 +14,7 @@ def run():
                 count = advance_due(db)
             if not count:
                 sleep(1)
-        except OperationalError:
+        except SQLAlchemyError:
             logging.warning("Order database unavailable, retrying")
             sleep(5)
 

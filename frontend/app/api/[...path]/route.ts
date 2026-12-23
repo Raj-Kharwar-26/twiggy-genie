@@ -24,15 +24,19 @@ async function forward(request: NextRequest) {
   const token = request.cookies.get("twiggy_session")?.value;
   const headers = new Headers({ "Content-Type": "application/json" });
   const cursor = request.headers.get("last-event-id");
+  const configuredApiUrl = process.env.TWIGGY_API_URL;
+  const apiUrl = configuredApiUrl
+    ? configuredApiUrl.includes("://")
+      ? configuredApiUrl
+      : `http://${configuredApiUrl}`
+    : "http://127.0.0.1:8000";
   if (orderStream && cursor) headers.set("Last-Event-ID", cursor);
   if (token && !auth) headers.set("Authorization", "Bearer " + token);
   if (request.headers.get("X-Stage-Over-Budget") === "true")
     headers.set("X-Stage-Over-Budget", "true");
   try {
     const upstream = await fetch(
-      (process.env.TWIGGY_API_URL || "http://127.0.0.1:8000") +
-        pathname +
-        search,
+      apiUrl + pathname + search,
       {
         headers,
         method: request.method,

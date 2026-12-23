@@ -95,6 +95,13 @@ def save(db, venues, dishes, digest):
     batches, restaurants, items = [
         Table(name, meta, autoload_with=db) for name in ("import_batches", "restaurants", "dishes")
     ]
+    existing = db.scalar(select(batches.c.id).where(
+        batches.c.source_name == "twiggy_genie",
+        batches.c.source_sha256 == digest,
+        batches.c.status == "COMPLETED",
+    ).limit(1))
+    if existing is not None:
+        return None
     batch = db.scalar(batches.insert().values(
         source_name="twiggy_genie", source_version="v1", source_sha256=digest,
         importer_version=1, mapping_version=1, status="IMPORTING",
@@ -136,4 +143,4 @@ if __name__ == "__main__":
     if not args.dry_run:
         with engine.begin() as db:
             batch = save(db, *snapshot)
-        print("Committed batch", batch)
+        print("Dataset already imported" if batch is None else f"Committed batch {batch}")
