@@ -84,7 +84,7 @@ This is the working status for the current project. Keep this checklist current:
 ### Optional improvements from the brief
 
 - [x] G2 — Verified “My usual” after reloading Chrome. Backend tests cover restaurant filtering, frequency, recency, cancelled orders, changed allergy settings, budget limits and isolation between accounts. Suggestions require selection and never place an order.
-- [x] G3 — Live SSE tracking in Genie chat. Chrome verified all five simulator stages over a single stream, a preserved draft, cancellation, reload, terminal cursor handling and logout. Backend tests verified ownership and replay. All 30 backend tests passed. All 17 Chrome cases passed across runs, with one sign-in timeout in the dessert test followed by two successful reruns. Typecheck, production build and eight MCP schema checks passed.
+- [x] G3 — Live SSE tracking stays visible in Genie chat and on the order-status screen. A browser check verified the status strip appears after reload and remains visible on order details while its status updates from PLACED to ACCEPTED over SSE. Existing coverage verifies all five simulator stages, a preserved draft, cancellation, terminal cursor handling and logout.
 - [x] Bonus — Implement shared group rooms, invite links, participant list, dish suggestions from the live eligible menu, host review and cart acceptance through existing cart policy checks.
 - [x] Applied Alembic migration `0006_groups` to the local PostgreSQL database.
 - [x] Verified with two isolated Chrome sessions: guest joined by invite link, suggested Mysore Masala Dosa, host accepted it into the host cart, and the guest cart stayed empty.

@@ -2,7 +2,7 @@
 
 ## Time-based meal suggestions
 
-Genie uses India local time to choose breakfast, lunch, evening snack or dinner search terms. It checks the catalogue and current preferences before offering dishes. The backend suite passed 34 tests. The [latest local evaluation](backend/reports/local-20261223-142040.json) passed 34/40 with zero observed constraint violations. Weather suggestions and shared-link group ordering remain pending.
+Genie uses India local time to choose breakfast, lunch, evening snack or dinner search terms. It checks the catalogue and current preferences before offering dishes. The backend suite passed 34 tests. The [latest local evaluation](backend/reports/local-20261223-142040.json) passed 34/40 with zero observed constraint violations. Weather suggestions remain pending. Shared-link group ordering is implemented and verified below.
 
 ## Price ranges and ingredient allergies
 
@@ -53,6 +53,8 @@ In a live Chrome session, the laptop microphone captured three Hindi turns. The 
 The inline voice update passed typecheck and production build. All 12 Chrome tests passed across runs, including the updated inline budget approval flows and 13 viewport sizes. The local frontend and API readiness endpoint both returned HTTP 200.
 
 The user repeated the conversation on the laptop after the fix and confirmed both the ₹500 update and the switch to spicy dishes. The production build and all three Chrome voice tests passed. The automated tests simulate speech input and playback against the running API.
+
+The live order status strip now remains visible on Genie, the order list and the order-status screen. The browser check placed a simulated order, loaded the strip after reload, opened order details and observed an SSE update from **Order placed** to **Accepted**. The local order worker was running during this check.
 
 ## Shared-link group ordering
 

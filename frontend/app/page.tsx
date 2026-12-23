@@ -806,16 +806,6 @@ export default function Home() {
                 "new-chat",
               )}
             </div>
-            <LiveOrders orders={orders}
-              open={id => { track(id); go("Tracking"); }}
-              expired={() => { reset(); tell("Please sign in again."); }}
-              update={(id, status) => set(previous => ({
-                ...previous,
-                orders: previous.orders.map(order =>
-                  order.order_id === id && order.status !== "CANCELLED" && order.status !== "DELIVERED"
-                    ? {...order, status} : order),
-              }))}
-            />
             <div
               role="log"
               className="conversation"
@@ -1412,6 +1402,16 @@ export default function Home() {
           {notice}
         </div>
       )}
+      {signed && <LiveOrders orders={orders}
+        open={id => { track(id); go("Tracking"); }}
+        expired={() => { reset(); tell("Please sign in again."); }}
+        update={(id, status) => set(previous => ({
+          ...previous,
+          orders: previous.orders.map(order =>
+            order.order_id === id && order.status !== "CANCELLED" && order.status !== "DELIVERED"
+              ? {...order, status} : order),
+        }))}
+      />}
       {wide ? (
         <div className={"layout" + (!cost || collapsed ? " no-cart" : "")}>
           <main>{content()}</main>
