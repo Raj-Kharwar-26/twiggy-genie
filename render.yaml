@@ -3,11 +3,13 @@ services:
     name: twiggy-genie-api
     runtime: docker
     region: singapore
-    plan: 0.5c-512mb
+    plan: free
     dockerfilePath: ./backend/Dockerfile.render
     dockerContext: .
     healthCheckPath: /health/ready
-    preDeployCommand: python -m alembic upgrade head && python -m app.import_catalogue
+    dockerCommand: >-
+      sh -c 'python -m alembic upgrade head && python -m app.import_catalogue &&
+      exec python -m uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}'
     envVars:
       - key: APP_ENV
         value: production
@@ -23,32 +25,18 @@ services:
           property: connectionString
       - key: ENABLE_EVAL_ENDPOINT
         value: "false"
+      - key: RUN_ORDER_WORKER_IN_API
+        value: "true"
       - key: ACCESS_TOKEN_TTL_HOURS
         value: "24"
       - key: CORS_ORIGINS
         value: "[]"
 
-  - type: worker
-    name: twiggy-genie-order-worker
-    runtime: docker
-    region: singapore
-    plan: 0.5c-512mb
-    dockerfilePath: ./backend/Dockerfile.render
-    dockerContext: .
-    dockerCommand: python -m app.worker
-    envVars:
-      - key: APP_ENV
-        value: production
-      - key: DATABASE_URL
-        fromDatabase:
-          name: twiggy-genie-db
-          property: connectionString
-
   - type: web
     name: twiggy-genie-web
     runtime: docker
     region: singapore
-    plan: 0.5c-512mb
+    plan: free
     dockerfilePath: ./frontend/Dockerfile.render
     dockerContext: .
     healthCheckPath: /
@@ -57,12 +45,11 @@ services:
         fromService:
           name: twiggy-genie-api
           type: web
-          property: hostport
+          envVarKey: RENDER_EXTERNAL_URL
 
 databases:
   - name: twiggy-genie-db
     region: singapore
-    plan: 0.1c-256mb
+    plan: free
     databaseName: twiggy_genie
     user: twiggy
-    diskSizeGB: 1

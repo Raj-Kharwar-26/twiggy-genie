@@ -13,6 +13,8 @@ node_modules/
 **/.next/
 .next-render/
 **/.next-render/
+.next-render-*/
+**/.next-render-*/
 .venv/
 **/.venv/
 __pycache__/

@@ -3,17 +3,18 @@
 ## 1. Deployment topology
 
 - Provider selected: Render.
-- Next.js frontend: Render Docker web service.
-- FastAPI + MCP: Render Docker web service supporting Streamable HTTP.
-- Order simulator: separate Render Docker background worker.
+- Next.js frontend: Render Docker web service, free plan.
+- FastAPI + MCP: Render Docker web service, free plan, supporting Streamable HTTP.
+- Order simulator: embedded in the API process for the free demo; transitions pause while the free API is asleep and catch up after wake.
 - PostgreSQL: Render managed PostgreSQL in the Singapore region.
 - Secrets: Render environment secret (`LLM_API_KEY`); never commit the value.
 - Blueprint: repository-root `render.yaml`.
-- Frontend-to-API and service-to-DB traffic use Render's private service network.
+- Frontend-to-API uses the API's public HTTPS URL via the same-origin Next.js proxy. Render free web services cannot receive private-network traffic.
+- Service-to-DB traffic uses the Render private database connection string.
 - API readiness check: `/health/ready`; evaluation token route remains disabled.
 - First API deployment applies Alembic migrations and imports the bundled catalogue. Repeated imports of the same dataset digest are skipped.
 
-The configured always-on plan is approximately $27.30/month before bandwidth: three $7/month services, $6/month PostgreSQL compute and $0.30/month for 1 GB storage. Verify current rates and the final Render Blueprint plan before provisioning. Remote URLs and health, MCP, auth-isolation and order-flow checks are pending workspace authorization and first deployment.
+Free plan limits: Render gives the workspace 750 free web-service hours per month; both web services draw from this shared pool and sleep after 15 minutes without inbound traffic. The free PostgreSQL instance has a 1 GB limit, no backups and a 30-day expiration. Export or upgrade the database before expiry to retain data. This configuration is for a no-cost demo, not durable production hosting. Remote URLs and health, MCP, auth-isolation and order-flow checks are pending Render account sign-in and first deployment.
 
 ## 2. Release sequence
 

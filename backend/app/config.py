@@ -28,6 +28,7 @@ class Settings(BaseSettings):
         return self
     database_url: str = "postgresql+psycopg://twiggy:twiggy_local_only@127.0.0.1:5433/twiggy_genie"
     enable_eval_endpoint: bool = False
+    run_order_worker_in_api: bool = False
     access_token_ttl_hours: int = Field(default=24, ge=1, le=720)
     cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
 

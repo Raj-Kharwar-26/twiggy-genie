@@ -1,6 +1,7 @@
 """Stateless MCP transport over the same PostgreSQL commerce operations as REST."""
 import json
 import logging
+import asyncio
 from contextlib import asynccontextmanager
 from contextvars import ContextVar
 from decimal import Decimal
@@ -27,6 +28,7 @@ from app.catalogue import Search, search
 from app.checkout import place, preview
 from app.config import settings
 from app.db import SessionLocal
+from app.worker import run_embedded
 from app.models import UserProfile
 from app.lifecycle import cancel, track
 from app.order_schemas import PlaceRequest, PreviewRequest
@@ -150,7 +152,17 @@ async def lifespan(app):
     manager = StreamableHTTPSessionManager(app=server, stateless=True, json_response=True)
     async with manager.run():
         app.state.mcp = manager
-        yield
+        order_task = (asyncio.create_task(run_embedded(), name="embedded-order-worker")
+                      if settings.run_order_worker_in_api else None)
+        try:
+            yield
+        finally:
+            if order_task is not None:
+                order_task.cancel()
+                try:
+                    await order_task
+                except asyncio.CancelledError:
+                    pass
 
 
 def authenticate(header):
